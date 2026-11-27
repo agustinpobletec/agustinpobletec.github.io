@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agustín Poblete — Desarrollador</title>
+<meta name="description" content="Portafolio de Agustín Poblete: desarrollo web full-stack, automatización con IA y productos digitales desde Chile.">
+<style>
+:root{--bg:#0b0d10;--card:#13161b;--line:#22262d;--text:#e8eaed;--muted:#9aa1ab;--accent:#7ee2b8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+nav b{font-family:ui-monospace,Menlo,monospace;font-weight:600}
+nav div a{margin-left:20px;color:var(--muted)}
+header{padding:72px 0 56px}
+.tag{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:14px}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:12px 0 20px;letter-spacing:-.02em}
+header p{color:var(--muted);font-size:19px;max-width:620px}
+.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:11px 20px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
+.btn.p{background:var(--accent);color:#0b0d10;border:0;font-weight:600}
+.btn:hover{text-decoration:none;opacity:.9}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:14px;font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-weight:500;margin-bottom:28px;text-transform:uppercase;letter-spacing:.08em}
+.grid{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chips span{font-size:13px;font-family:ui-monospace,Menlo,monospace;padding:3px 10px;border-radius:999px;background:#1b1f26;color:#c9ced6}
+.card .lk{display:inline-block;margin-top:14px;font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.skills h3{font-size:16px;margin-bottom:6px}.skills p{color:var(--muted);font-size:15px}
+footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>agusitto.dev</b><div><a href="#proyectos">Proyectos</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></div></nav>
+<header>
+<span class="tag">Hola, soy</span>
+<h1>Agustín Poblete</h1>
+<p>Desarrollador full-stack en Chile. Construyo sistemas web completos, desde el backend hasta la interfaz, y automatizo trabajo con agentes de IA.</p>
+<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
+</header>
+<section id="proyectos">
+<h2>Proyectos</h2>
+<div class="grid">
+<div class="card">
+<h3>Portal Asociación La Reina</h3>
+<p>Plataforma de gestión para una asociación vecinal: portal del socio, avisos, transparencia y paneles por rol para secretaría, tesorería, presidencia y administración. Incluye autenticación JWT con renovación automática, 2FA (TOTP) para administradores y registro de auditoría.</p>
+<div class="chips"><span>React</span><span>TypeScript</span><span>Vite</span><span>Django</span><span>Python</span><span>Vercel</span></div>
+</div>
+<div class="card">
+<h3>Hebra Norte</h3>
+<p>Tienda online en prelanzamiento para Chile: portada y catálogo servidos desde un Cloudflare Worker, carrito de prueba, panel operativo y pruebas automatizadas, preparada para integrar pagos con Flow.</p>
+<div class="chips"><span>JavaScript</span><span>Cloudflare Workers</span><span>Node.js</span></div>
+<a class="lk" href="https://hebra-norte.agustin-poblete-c09.workers.dev/" target="_blank" rel="noopener">Ver sitio →</a>
+</div>
+<div class="card">
+<h3>Agent Runner</h3>
+<p>Orquestador autónomo de tareas con IA: ejecuta Claude Code en modo headless con modelos vía OpenRouter, con persistencia en SQLite, máquina de estados validada, límites de presupuesto y tiempo, recuperación ante fallos y CLI para pausar, reanudar y auditar cada job.</p>
+<div class="chips"><span>Python</span><span>SQLite</span><span>Claude Code</span><span>OpenRouter</span><span>MCP</span></div>
+</div>
+</div>
+</section>
+<section id="stack">
+<h2>Stack</h2>
+<div class="skills">
+<div><h3>Frontend</h3><p>React, TypeScript, Vite, HTML y CSS</p></div>
+<div><h3>Backend</h3><p>Python, Django, Node.js, APIs REST, JWT</p></div>
+<div><h3>Infraestructura</h3><p>Vercel, Cloudflare Workers, Git y GitHub</p></div>
+<div><h3>IA y automatización</h3><p>Agentes con Claude Code, OpenRouter, MCP</p></div>
+</div>
+</section>
+<section id="contacto">
+<h2>Contacto</h2>
+<p style="color:var(--muted);max-width:560px">¿Tienes un proyecto o una oportunidad? Escríbeme por GitHub.</p>
+<div class="btns"><a class="btn p" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">github.com/agustinpobletec</a></div>
+</section>
+<footer><span>© 2026 Agustín Poblete</span><span>Hecho en Chile</span></footer>
+</div>
+</body>
+</html>
