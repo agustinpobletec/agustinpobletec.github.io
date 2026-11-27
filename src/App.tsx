@@ -1,5 +1,8 @@
 import QuordixWorkHero from "@/components/ui/quordix-work-hero";
 import { GlassmorphismPortfolioBlock } from "@/components/ui/glassmorphism-portfolio-block-shadcnui";
+import { Timeline } from "@/components/ui/timeline";
+import { Marquee } from "@/components/ui/marquee";
+import { MagicCard } from "@/components/ui/magic-card";
 
 type Project = {
   year: string;
@@ -101,18 +104,46 @@ const bench = [
   { t: "Robot de dos ruedas", d: "Arduino Uno con driver L298N, controlado por Bluetooth." },
 ];
 
-const tools: [string, string][] = [
-  ["Backend", "Python, Django y Django REST Framework, Node.js, PostgreSQL"],
-  ["Frontend", "React, TypeScript, Vite, Next.js, Tailwind"],
-  ["Infraestructura", "Linux, Docker, Traefik, Cloudflare Workers, Vercel"],
-  ["IA", "Claude Code, Codex, MCP, OpenRouter"],
-  ["Hardware", "OpenCV, Intel RealSense, ESP32, Arduino, Raspberry Pi, PLC Siemens con TIA Portal"],
-];
+const toolsSoftware = ["Python", "Django", "Django REST Framework", "Node.js", "PostgreSQL", "React", "TypeScript", "Vite", "Next.js", "Tailwind", "Docker", "Linux", "Traefik", "Cloudflare Workers", "Vercel"];
+const toolsHardware = ["Claude Code", "Codex", "MCP", "OpenRouter", "OpenCV", "Intel RealSense", "ESP32", "Arduino", "Raspberry Pi", "PLC Siemens", "TIA Portal", "Ladder", "Luau", "Blender"];
 
-const path = [
-  { y: "2027", t: "Egreso de Electrónica, formación dual", d: "Enseñanza media técnico-profesional. Después quiero estudiar Ingeniería Informática." },
-  { y: "2026", t: "Desarrollador, Asociación La Reina", d: "Desarrollo, despliegue y mantenimiento de la plataforma de socios." },
-  { y: "2026", t: "Seguridad y riesgos eléctricos, ACHS", d: "Capacitación certificada." },
+const journey = [
+  {
+    title: "2027",
+    content: (
+      <div className="max-w-xl">
+        <p className="mb-2 text-lg font-semibold text-neutral-900">Egreso de Electrónica y práctica profesional</p>
+        <p className="text-neutral-600">Termino la enseñanza media técnico-profesional en formación dual y hago la práctica. Después quiero estudiar Ingeniería Informática.</p>
+      </div>
+    ),
+  },
+  {
+    title: "Nov 2026",
+    content: (
+      <div className="max-w-xl">
+        <p className="mb-2 text-lg font-semibold text-neutral-900">Hebra Norte y Scrapline Tycoon</p>
+        <p className="text-neutral-600">Armo mi tienda online sobre Cloudflare Workers y un juego de Roblox, los dos coordinando agentes de IA con Agent Runner.</p>
+      </div>
+    ),
+  },
+  {
+    title: "Jul 2026",
+    content: (
+      <div className="max-w-xl">
+        <p className="mb-2 text-lg font-semibold text-neutral-900">PX100, visión artificial para un brazo robótico</p>
+        <p className="text-neutral-600">Programo la detección con cámara de profundidad y el control del brazo para clasificar residuos. También hago la capacitación de la ACHS en seguridad y riesgos eléctricos.</p>
+      </div>
+    ),
+  },
+  {
+    title: "Abr 2026",
+    content: (
+      <div className="max-w-xl">
+        <p className="mb-2 text-lg font-semibold text-neutral-900">Desarrollador, Asociación La Reina</p>
+        <p className="text-neutral-600">Mi primer trabajo pagado: desarrollo, despliego y mantengo la plataforma de socios que hoy sigue en producción.</p>
+      </div>
+    ),
+  },
 ];
 
 const dot: Record<Project["tone"], string> = {
@@ -185,41 +216,42 @@ export default function App() {
 
         <section className="mx-auto max-w-4xl scroll-mt-24 px-6 py-20" aria-labelledby="t-taller" id="taller">
           <SectionTitle id="t-taller" title="Taller" lede="Lo que hago con soldador, protoboard y PLC, en el liceo y en la casa." />
-          <div className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {bench.map((b) => (
-              <div key={b.t}>
+              <MagicCard
+                key={b.t}
+                className="rounded-2xl p-5"
+                gradientColor="#fff7ed"
+                gradientFrom="#f97316"
+                gradientTo="#fdba74"
+              >
                 <h3 className="mb-1 font-semibold text-foreground">{b.t}</h3>
                 <p className="text-foreground/60">{b.d}</p>
-              </div>
+              </MagicCard>
             ))}
           </div>
         </section>
 
         <section className="mx-auto max-w-4xl px-6 py-20" aria-labelledby="t-herr">
           <SectionTitle id="t-herr" title="Herramientas" lede="Las que he usado en proyectos reales, no en tutoriales." />
-          <dl className="grid max-w-3xl gap-x-6 gap-y-3 sm:grid-cols-[10rem_1fr]">
-            {tools.map(([k, v]) => (
-              <div key={k} className="contents">
-                <dt className="font-semibold text-foreground">{k}</dt>
-                <dd className="mb-3 text-foreground/60 sm:mb-0">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="relative -mx-6 flex flex-col gap-3 overflow-hidden">
+            <Marquee pauseOnHover className="[--duration:40s]">
+              {toolsSoftware.map((t) => (
+                <span key={t} className="rounded-full border border-border bg-white px-4 py-2 text-sm text-foreground/80">{t}</span>
+              ))}
+            </Marquee>
+            <Marquee reverse pauseOnHover className="[--duration:40s]">
+              {toolsHardware.map((t) => (
+                <span key={t} className="rounded-full border border-border bg-white px-4 py-2 text-sm text-foreground/80">{t}</span>
+              ))}
+            </Marquee>
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background" />
+          </div>
         </section>
 
-        <section className="mx-auto max-w-4xl px-6 py-20" aria-labelledby="t-tray">
-          <SectionTitle id="t-tray" title="Trayectoria" />
-          <ul className="max-w-2xl">
-            {path.map((x) => (
-              <li key={x.t} className="grid grid-cols-[3.5rem_1fr] gap-4 border-t border-border py-4 last:border-b sm:grid-cols-[4rem_1fr]">
-                <span className="text-sm tabular-nums text-foreground/50">{x.y}</span>
-                <div>
-                  <b className="block font-semibold text-foreground">{x.t}</b>
-                  <span className="text-foreground/60">{x.d}</span>
-                </div>
-              </li>
-            ))}
-          </ul>
+        <section aria-label="Trayectoria" id="trayectoria" className="mx-auto max-w-5xl">
+          <Timeline data={journey} heading="Trayectoria" intro="Lo que he hecho hasta ahora y lo que viene." />
         </section>
 
         <section className="mx-auto max-w-4xl scroll-mt-24 px-6 pb-24 pt-20" aria-labelledby="t-contacto" id="contacto">
