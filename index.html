@@ -3,188 +3,261 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agustín Poblete — Software, IA y Robótica</title>
-<meta name="description" content="Portafolio de Agustín Poblete: desarrollador de software y estudiante de Electrónica en Santiago, Chile. Desarrollo web full-stack, inteligencia artificial, automatización y robótica.">
+<title>Agustín Poblete</title>
+<meta name="description" content="Agustín Poblete, desarrollador y estudiante de Electrónica en Santiago de Chile. Software para sistemas reales: plataformas web, robótica con visión artificial y automatización.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b0d10;--card:#13161b;--line:#22262d;--text:#e8eaed;--muted:#9aa1ab;--accent:#7ee2b8}
+:root{
+  --paper:#F3F5F2;--ink:#17201C;--graphite:#59625D;--rule:#D6DBD4;
+  --trace:#1E6B4E;--led-on:#2E9E66;--led-wip:#D39B12;--led-off:#A2AAA5;
+  --measure:38rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#121714;--ink:#E4E9E5;--graphite:#97A19B;--rule:#2A332E;--trace:#5FC394;--led-off:#5E6862}
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:920px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;flex-wrap:wrap;gap:12px}
-nav b{font-family:ui-monospace,Menlo,monospace;font-weight:600}
-nav div a{margin-left:18px;color:var(--muted);font-size:15px}
-header{padding:64px 0 48px}
-.tag{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:14px}
-h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:12px 0 8px;letter-spacing:-.02em}
-.role{font-size:clamp(18px,2.6vw,22px);color:var(--text);margin-bottom:18px}
-header p{color:var(--muted);font-size:18px;max-width:640px}
-.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
-.btn{padding:11px 20px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
-.btn.p{background:var(--accent);color:#0b0d10;border:0;font-weight:600}
-.btn:hover{text-decoration:none;opacity:.9}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:44px}
-.stats div{border:1px solid var(--line);border-radius:12px;padding:16px}
-.stats b{display:block;font-size:26px;color:var(--accent);font-family:ui-monospace,Menlo,monospace}
-.stats span{color:var(--muted);font-size:14px}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:14px;font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-weight:500;margin-bottom:28px;text-transform:uppercase;letter-spacing:.08em}
-.about p{color:var(--muted);max-width:700px;margin-bottom:14px;font-size:17px}
-.grid{display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
-.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.card h3{font-size:20px}
-.st{font-size:12px;font-family:ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.st.ok{color:var(--accent);border-color:#2b5a47}
-.card p{color:var(--muted)}
-.card ul{color:var(--muted);margin:10px 0 0 18px}
-.card li{margin:3px 0}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.chips span{font-size:13px;font-family:ui-monospace,Menlo,monospace;padding:3px 10px;border-radius:999px;background:#1b1f26;color:#c9ced6}
-.card .lk{display:inline-block;margin-top:14px;font-size:15px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.mini h3{font-size:16px;margin-bottom:6px}.mini p{color:var(--muted);font-size:15px}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
-.skills h3{font-size:16px;margin-bottom:6px}.skills p{color:var(--muted);font-size:15px}
-.tl div{border-left:2px solid var(--line);padding:0 0 22px 20px;position:relative}
-.tl div:before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
-.tl h3{font-size:17px}.tl small{color:var(--accent);font-family:ui-monospace,Menlo,monospace}.tl p{color:var(--muted)}
-footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:17px;line-height:1.6;font-feature-settings:"tnum" 0}
+a{color:var(--trace);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--trace);outline-offset:3px;border-radius:2px}
+.page{max-width:58rem;margin:0 auto;padding:0 1.5rem}
+
+/* cabecera */
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:2rem 0;font-size:15px;color:var(--graphite)}
+.top a{color:inherit;text-decoration:none;margin-left:1.25rem}
+.top a:hover{color:var(--ink)}
+.top strong{color:var(--ink);font-weight:500}
+
+/* intro */
+.intro{padding:5rem 0 1rem}
+.intro h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;font-weight:500;letter-spacing:-.022em;max-width:20ch}
+.intro p{margin-top:1.75rem;max-width:var(--measure);color:var(--graphite);font-size:19px}
+.intro p strong{color:var(--ink);font-weight:500}
+
+/* pista de circuito */
+.trace{display:block;width:100%;height:90px;margin:2.5rem 0 1rem;overflow:visible}
+.trace path{fill:none;stroke:var(--trace);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trace circle{fill:var(--paper);stroke:var(--trace);stroke-width:2}
+.trace .pad{fill:var(--trace)}
+@media (prefers-reduced-motion:no-preference){
+  .trace path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s .3s cubic-bezier(.6,0,.2,1) forwards}
+  .trace circle{opacity:0;animation:via .3s forwards}
+  .trace circle:nth-of-type(1){animation-delay:.5s}.trace circle:nth-of-type(2){animation-delay:1s}
+  .trace circle:nth-of-type(3){animation-delay:1.4s}.trace circle:nth-of-type(4){animation-delay:1.9s}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes via{to{opacity:1}}
+
+/* secciones */
+section{padding:3.5rem 0}
+h2{font-size:1.5rem;font-weight:500;letter-spacing:-.01em;margin-bottom:.4rem}
+.lede{color:var(--graphite);max-width:var(--measure);margin-bottom:2rem}
+
+/* proyectos */
+.work{border-top:1px solid var(--rule)}
+.work details{border-bottom:1px solid var(--rule)}
+.work summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:4.5rem 1fr auto;gap:1rem;align-items:baseline;padding:1.25rem .5rem;margin:0 -.5rem;border-radius:6px}
+.work summary::-webkit-details-marker{display:none}
+.work summary:hover{background:color-mix(in srgb,var(--rule) 45%,transparent)}
+.yr{color:var(--graphite);font-variant-numeric:tabular-nums;font-size:15px}
+.ttl b{display:block;font-weight:500;font-size:1.15rem;line-height:1.35}
+.ttl span{color:var(--graphite);font-size:16px}
+.state{font-size:14px;color:var(--graphite);white-space:nowrap;display:flex;align-items:center;gap:.45rem}
+.state:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--led-off)}
+.state.on:before{background:var(--led-on);box-shadow:0 0 0 3px color-mix(in srgb,var(--led-on) 22%,transparent)}
+.state.wip:before{background:var(--led-wip)}
+.body{padding:0 0 1.75rem 5.5rem;max-width:calc(var(--measure) + 5.5rem)}
+.body p{color:var(--graphite);margin-bottom:.9rem}
+.body ul{margin:0 0 1rem 1.1rem;color:var(--graphite)}
+.body li{margin:.25rem 0}
+.body li::marker{color:var(--trace)}
+.made{font-size:15px;color:var(--graphite)}
+.made b{color:var(--ink);font-weight:500}
+details[open] .ttl b{color:var(--trace)}
+
+/* taller */
+.bench{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.75rem 2.5rem}
+.bench h3{font-size:1rem;font-weight:500;margin-bottom:.2rem}
+.bench p{color:var(--graphite);font-size:16px}
+
+/* herramientas */
+.tools{display:grid;grid-template-columns:9rem 1fr;gap:.7rem 1.5rem;max-width:46rem}
+.tools dt{font-weight:500}
+.tools dd{color:var(--graphite)}
+
+/* trayectoria */
+.path{max-width:var(--measure)}
+.path li{list-style:none;display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--rule)}
+.path li:last-child{border-bottom:1px solid var(--rule)}
+.path b{font-weight:500;display:block}
+.path span{color:var(--graphite);font-size:16px}
+
+/* contacto */
+.contact{padding:5rem 0 4rem}
+.contact p{color:var(--graphite);max-width:var(--measure);margin-bottom:1rem}
+.mail{font-size:clamp(1.4rem,4vw,2.4rem);font-weight:500;letter-spacing:-.015em;word-break:break-word}
+footer{border-top:1px solid var(--rule);padding:1.5rem 0 3rem;font-size:14px;color:var(--graphite);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+@media (max-width:640px){
+  .top a{margin-left:.9rem}
+  .top nav a:nth-child(n+3){display:none}
+  .intro{padding-top:3rem}
+  .work summary{grid-template-columns:1fr auto;gap:.25rem 1rem}
+  .work .yr{grid-column:1/-1}
+  .path li{grid-template-columns:3.5rem 1fr}
+  .trace{height:60px}
+  .body{padding-left:0}
+  .tools{grid-template-columns:1fr;gap:.1rem}
+  .tools dd{margin-bottom:.8rem}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<nav><b>agusitto.dev</b><div><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#electronica">Electrónica</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></div></nav>
+<div class="page">
 
-<header>
-<span class="tag">Hola, soy</span>
-<h1>Agustín Poblete</h1>
-<div class="role">Desarrollador de Software · IA, Automatización y Robótica</div>
-<p>Desarrollador y estudiante de Electrónica en Santiago, Chile. Construyo soluciones que combinan desarrollo web, inteligencia artificial, automatización e integración de hardware, con experiencia en un sistema real en producción.</p>
-<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn" href="mailto:agustin.poblete.c09@gmail.com">Contactar</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
-<div class="stats">
-<div><b>500+</b><span>socios gestionados en producción</span></div>
-<div><b>83,5%</b><span>éxito medio en simulación robótica</span></div>
-<div><b>52/52</b><span>pruebas aprobadas en Hebra Norte</span></div>
-<div><b>11</b><span>agentes de IA coordinados en un proyecto</span></div>
-</div>
+<header class="top">
+<strong>Agustín Poblete</strong>
+<nav aria-label="Secciones"><a href="#trabajo">Trabajo</a><a href="#taller">Taller</a><a href="#contacto">Contacto</a></nav>
 </header>
 
-<section id="sobre-mi" class="about">
-<h2>Sobre mí</h2>
-<p>Soy desarrollador de software y estudiante técnico-profesional de Electrónica. Me interesa construir tecnología que resuelva problemas reales, sobre todo donde el software se encuentra con el mundo físico.</p>
-<p>He desarrollado y mantenido una plataforma web en producción para un cliente real, proyectos de robótica con visión artificial y herramientas de automatización. También construyo proyectos propios de comercio electrónico, infraestructura, videojuegos e inteligencia artificial, y uso agentes de IA para acelerar el desarrollo, las pruebas y la revisión de código.</p>
-<p>Mi objetivo es seguir especializándome en ingeniería de software y sistemas inteligentes.</p>
+<main>
+<section class="intro" aria-label="Presentación">
+<h1>Escribo software para cosas que existen fuera de la pantalla.</h1>
+<p>Soy desarrollador y estudio Electrónica en Santiago de Chile. He mantenido en producción la plataforma de socios de una asociación vecinal, programado la visión de un brazo robótico que separa residuos y armado una tienda online que corre sobre Cloudflare. <strong>Me gusta el punto donde el código toca cables, motores y personas reales.</strong></p>
+
+<svg class="trace" viewBox="0 0 900 90" preserveAspectRatio="none" aria-hidden="true">
+<path d="M4 20 H210 L250 60 H470 L500 30 H700 L740 70 H896"/>
+<circle class="pad" cx="4" cy="20" r="5"/>
+<circle cx="250" cy="60" r="6"/>
+<circle cx="500" cy="30" r="6"/>
+<circle cx="740" cy="70" r="6"/>
+<circle cx="896" cy="70" r="6"/>
+</svg>
 </section>
 
-<section id="proyectos">
-<h2>Proyectos destacados</h2>
-<div class="grid">
+<section id="trabajo" aria-labelledby="t-trabajo">
+<h2 id="t-trabajo">Trabajo</h2>
+<p class="lede">Los proyectos que mejor muestran cómo trabajo. Toca uno para ver el detalle.</p>
 
-<div class="card">
-<div class="top"><h3>Plataforma de gestión — Asociación La Reina</h3><span class="st ok">En producción</span></div>
-<p>Sistema para gestionar socios y períodos de una asociación, con procesos ETL que migran y mantienen los datos consistentes. Trabajo remunerado para un cliente real: desarrollo, despliegue y mantenimiento de backend, frontend e infraestructura.</p>
+<div class="work">
+
+<details open>
+<summary><span class="yr">2026</span><span class="ttl"><b>Plataforma de socios, Asociación La Reina</b><span>Trabajo remunerado para un cliente real, en uso desde abril.</span></span><span class="state on">En producción</span></summary>
+<div class="body">
+<p>La asociación llevaba sus socios en planillas que no cuadraban entre sí. Construí el sistema que los reemplaza: una API en Django, un portal en React con una vista distinta para cada cargo de la directiva, y procesos de migración que dejaron más de 500 socios y 11 períodos en una sola base de datos.</p>
 <ul>
-<li>API REST con Django y portal web en React con paneles por rol (socio, secretaría, tesorería, presidencia, administración).</li>
-<li>Autenticación JWT con renovación automática y segundo factor TOTP para administradores.</li>
-<li>Base de datos PostgreSQL en producción con más de 500 socios y 11 períodos.</li>
-<li>Infraestructura propia con Docker, Dokploy y Traefik; frontend en Vercel.</li>
+<li>Inicio de sesión con JWT y segundo factor (TOTP) para quienes administran.</li>
+<li>Registro de auditoría y traspaso controlado de datos entre períodos.</li>
+<li>Lo desplegué yo: servidor propio con Docker, Dokploy y Traefik, y el frontend en Vercel.</li>
 </ul>
-<div class="chips"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Traefik</span><span>Vercel</span></div>
+<p class="made"><b>Hecho con</b> Python, Django REST Framework, PostgreSQL, React, TypeScript y Vite.</p>
 </div>
+</details>
 
-<div class="card">
-<div class="top"><h3>PX100 — Clasificador robótico con visión artificial</h3><span class="st">Prototipo</span></div>
-<p>Sistema que detecta objetos con una cámara de profundidad y los clasifica con un brazo robótico. Me encargué de la visión artificial y del control del brazo; un compañero desarrolló la cinta transportadora.</p>
+<details>
+<summary><span class="yr">2026</span><span class="ttl"><b>PX100, clasificador de residuos con visión artificial</b><span>Un brazo robótico que ve, calcula y agarra.</span></span><span class="state wip">Prototipo</span></summary>
+<div class="body">
+<p>Proyecto del liceo en equipo: mi compañero hizo la cinta transportadora y yo la parte que ve y decide. Una cámara de profundidad Intel RealSense detecta cada objeto, el programa traduce su posición a coordenadas del brazo Interbotix PX100 y orienta la pinza para tomarlo por su lado corto.</p>
 <ul>
-<li>Detección y localización de objetos con imagen y profundidad (Intel RealSense D415).</li>
-<li>Conversión de coordenadas cámara → brazo y calibración cámara-robot.</li>
-<li>Corrección de la orientación de la pinza y reorientación automática ante fallos.</li>
-<li>En simulación, el éxito subió de ~23–37% a una media de 83,5%.</li>
+<li>Calibración cámara-robot y corrección de la fórmula de orientación de la pinza.</li>
+<li>Reorientación automática cuando un agarre falla.</li>
+<li>En simulación, el éxito subió de entre 23 y 37 % a un promedio de 83,5 %.</li>
 </ul>
-<div class="chips"><span>Python</span><span>OpenCV</span><span>RealSense</span><span>Interbotix PX100</span><span>Linux</span></div>
+<p class="made"><b>Hecho con</b> Python, OpenCV, Intel RealSense D415 y Linux.</p>
 </div>
+</details>
 
-<div class="card">
-<div class="top"><h3>Hebra Norte — E-commerce automatizado</h3><span class="st">Prelanzamiento</span></div>
-<p>Tienda online para el mercado chileno pensada para operar con costo inicial cero. Diseñé los requisitos, la arquitectura y la estrategia, y coordiné el desarrollo asistido por IA.</p>
+<details>
+<summary><span class="yr">2026</span><span class="ttl"><b>Hebra Norte</b><span>Tienda online para Chile, pensada para partir con costo cero.</span></span><span class="state wip">Prelanzamiento</span></summary>
+<div class="body">
+<p>Mi proyecto de emprendimiento. Definí el modelo, la arquitectura y el recorrido de compra, y coordiné el desarrollo con agentes de IA. La tienda cotiza el despacho según la comuna y tiene un panel para gestionar pedidos.</p>
 <ul>
-<li>Catálogo, carrito, cotización de despacho por comuna, checkout y panel de administración.</li>
-<li>Servida desde Cloudflare Workers; preparada para pagos con Flow.</li>
-<li>52/52 pruebas automáticas y 16/16 pasos del recorrido de compra aprobados.</li>
+<li>Catálogo, carrito, checkout y panel de administración servidos desde un Cloudflare Worker.</li>
+<li>Lista para conectar pagos con Flow.</li>
+<li>52 de 52 pruebas automáticas y los 16 pasos del recorrido de compra aprobados.</li>
 </ul>
-<div class="chips"><span>JavaScript</span><span>Node.js</span><span>Cloudflare Workers</span><span>Wrangler</span></div>
-<a class="lk" href="https://hebra-norte.agustin-poblete-c09.workers.dev/" target="_blank" rel="noopener">Ver sitio →</a>
+<p class="made"><b>Hecho con</b> JavaScript, Node.js y Cloudflare Workers. <a href="https://hebra-norte.agustin-poblete-c09.workers.dev/" target="_blank" rel="noopener">Ver la tienda</a></p>
 </div>
+</details>
 
-<div class="card">
-<div class="top"><h3>Scrapline Tycoon — Videojuego en Roblox</h3><span class="st">En desarrollo</span></div>
-<p>Juego de simulación industrial ambientado en una planta de reciclaje: los jugadores construyen instalaciones, procesan chatarra en cintas transportadoras y desbloquean nuevas líneas de producción.</p>
+<details>
+<summary><span class="yr">2026</span><span class="ttl"><b>Scrapline Tycoon</b><span>Un juego de Roblox sobre una planta de reciclaje de chatarra.</span></span><span class="state">En desarrollo</span></summary>
+<div class="body">
+<p>Los jugadores construyen la planta, mueven chatarra por cintas transportadoras, la procesan y desbloquean nuevas líneas de producción. La primera etapa ya se puede jugar en Roblox Studio.</p>
 <ul>
-<li>Arquitectura cliente-servidor con servidor autoritativo y sistemas de economía y persistencia.</li>
-<li>Pipeline de modelos 3D con Blender y flujo de desarrollo con Rojo.</li>
-<li>Desarrollo coordinado con 11 agentes de IA especializados.</li>
+<li>Servidor autoritativo: la economía y el progreso se calculan en el servidor, no en el cliente.</li>
+<li>Modelos 3D hechos en Blender y código versionado fuera de Roblox con Rojo.</li>
+<li>Desarrollado coordinando 11 agentes de IA, cada uno con su especialidad.</li>
 </ul>
-<div class="chips"><span>Luau</span><span>Roblox Studio</span><span>Rojo</span><span>Blender</span></div>
+<p class="made"><b>Hecho con</b> Luau, Roblox Studio, Rojo y Blender.</p>
 </div>
+</details>
 
-<div class="card">
-<div class="top"><h3>Agentes de IA para desarrollo</h3><span class="st">En uso</span></div>
-<p>Flujo de trabajo e infraestructura para programar con múltiples agentes especializados que se reparten implementación, pruebas, revisión y documentación.</p>
+<details>
+<summary><span class="yr">2026</span><span class="ttl"><b>Agent Runner y mi entorno de agentes</b><span>Las herramientas que uso para programar con IA.</span></span><span class="state on">En uso</span></summary>
+<div class="body">
+<p>Programo con varios agentes que se reparten la implementación, las pruebas y la revisión. Agent Runner es el orquestador que escribí para eso: lanza Claude Code sin interfaz, guarda cada tarea en SQLite y la detiene si se pasa de tiempo o de presupuesto.</p>
 <ul>
-<li>Agent Runner: orquestador en Python que ejecuta Claude Code en modo headless, con SQLite, máquina de estados, límites de costo y tiempo, y recuperación ante fallos.</li>
-<li>Entorno autoalojado con Hermes Agent y FreeLLMAPI en Docker, probando proveedores como OpenRouter y DeepSeek.</li>
-<li>Usado en Hebra Norte, Scrapline Tycoon y PX100.</li>
+<li>Máquina de estados validada, reintentos y recuperación ante fallos.</li>
+<li>Línea de comandos para pausar, reanudar y revisar cada tarea.</li>
+<li>Servidor propio con Hermes Agent y FreeLLMAPI en Docker para probar modelos de OpenRouter y DeepSeek.</li>
 </ul>
-<div class="chips"><span>Python</span><span>Claude Code</span><span>Codex</span><span>MCP</span><span>OpenRouter</span><span>Docker</span></div>
+<p class="made"><b>Hecho con</b> Python, SQLite, Docker, Claude Code y MCP.</p>
 </div>
+</details>
 
-</div>
-</section>
-
-<section id="electronica">
-<h2>Electrónica, automatización e infraestructura</h2>
-<div class="two">
-<div class="mini"><h3>Conteo industrial de piezas</h3><p>PLC Siemens S7-1200 con sensor inductivo y pantalla HMI, programado en Ladder con TIA Portal.</p></div>
-<div class="mini"><h3>Home Lab con Raspberry Pi</h3><p>Servidor Debian 13 con Pi-hole para filtrado DNS de toda la red doméstica (más de 76.000 dominios bloqueados).</p></div>
-<div class="mini"><h3>Robot controlado por web</h3><p>Robot móvil con ESP32 manejado desde una interfaz web, con WebSocket y control de motores por PWM.</p></div>
-<div class="mini"><h3>Robot 2WD con Arduino</h3><p>Robot móvil con driver L298N y control por Bluetooth.</p></div>
-<div class="mini"><h3>Control de acceso RFID</h3><p>Cerradura electrónica con Arduino Mega, lector RFID, teclado matricial y pantalla LCD.</p></div>
-<div class="mini"><h3>Contador digital TTL</h3><p>Contador sin microcontrolador con circuitos 74LS90, 74LS47 y display de siete segmentos.</p></div>
 </div>
 </section>
 
-<section id="stack">
-<h2>Stack</h2>
-<div class="skills">
-<div><h3>Lenguajes</h3><p>Python, JavaScript, TypeScript, SQL, C/C++, Luau, Bash</p></div>
-<div><h3>Backend</h3><p>Django, Django REST Framework, Node.js, APIs REST, JWT, ETL</p></div>
-<div><h3>Frontend</h3><p>React, Vite, Next.js, Tailwind CSS</p></div>
-<div><h3>Datos e infraestructura</h3><p>PostgreSQL, Docker, Linux, Cloudflare Workers, Vercel, Traefik</p></div>
-<div><h3>IA</h3><p>Claude Code, Codex, MCP, OpenRouter, orquestación multiagente</p></div>
-<div><h3>Hardware</h3><p>OpenCV, RealSense, ESP32, Arduino, Raspberry Pi, PLC Siemens</p></div>
+<section id="taller" aria-labelledby="t-taller">
+<h2 id="t-taller">Taller</h2>
+<p class="lede">Lo que hago con soldador, protoboard y PLC, en el liceo y en la casa.</p>
+<div class="bench">
+<div><h3>Conteo industrial de piezas</h3><p>Un PLC Siemens S7-1200 cuenta piezas metálicas con un sensor inductivo y lo muestra en una pantalla HMI. Programado en Ladder.</p></div>
+<div><h3>Servidor en una Raspberry Pi</h3><p>Debian y Pi-hole filtrando el DNS de toda la casa, con más de 76 000 dominios bloqueados.</p></div>
+<div><h3>Robot manejado desde el navegador</h3><p>Un ESP32 sirve la página de control y mueve los motores por WebSocket y PWM.</p></div>
+<div><h3>Control de acceso con RFID</h3><p>Cerradura con Arduino Mega, lector de tarjetas, teclado y pantalla LCD.</p></div>
+<div><h3>Contador sin microcontrolador</h3><p>Puros integrados TTL, decodificador BCD y display de siete segmentos.</p></div>
+<div><h3>Robot de dos ruedas</h3><p>Arduino Uno con driver L298N, controlado por Bluetooth.</p></div>
 </div>
 </section>
 
-<section id="formacion">
-<h2>Experiencia y formación</h2>
-<div class="tl">
-<div><small>2026</small><h3>Desarrollador — Asociación La Reina</h3><p>Desarrollo, despliegue y mantenimiento de la plataforma de gestión de socios y sus procesos de datos.</p></div>
-<div><small>Egreso 2027</small><h3>Técnico-profesional en Electrónica (formación dual)</h3><p>Circuitos analógicos y digitales, microcontroladores, automatización industrial y PLC.</p></div>
-<div><small>2026</small><h3>Certificación ACHS — Seguridad y riesgos eléctricos</h3><p>Capacitación en prevención de riesgos eléctricos.</p></div>
-</div>
+<section aria-labelledby="t-herr">
+<h2 id="t-herr">Herramientas</h2>
+<p class="lede">Las que he usado en proyectos reales, no en tutoriales.</p>
+<dl class="tools">
+<dt>Backend</dt><dd>Python, Django y Django REST Framework, Node.js, PostgreSQL</dd>
+<dt>Frontend</dt><dd>React, TypeScript, Vite, Next.js, Tailwind</dd>
+<dt>Infraestructura</dt><dd>Linux, Docker, Traefik, Cloudflare Workers, Vercel</dd>
+<dt>IA</dt><dd>Claude Code, Codex, MCP, OpenRouter</dd>
+<dt>Hardware</dt><dd>OpenCV, Intel RealSense, ESP32, Arduino, Raspberry Pi, PLC Siemens con TIA Portal</dd>
+</dl>
 </section>
 
-<section id="contacto">
-<h2>Contacto</h2>
-<p style="color:var(--muted);max-width:560px">¿Tienes un proyecto, una práctica o una oportunidad? Escríbeme.</p>
-<div class="btns"><a class="btn p" href="mailto:agustin.poblete.c09@gmail.com">agustin.poblete.c09@gmail.com</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
+<section aria-labelledby="t-tray">
+<h2 id="t-tray">Trayectoria</h2>
+<ul class="path">
+<li><span class="yr">2027</span><div><b>Egreso de Electrónica, formación dual</b><span>Enseñanza media técnico-profesional. Después quiero estudiar Ingeniería Informática.</span></div></li>
+<li><span class="yr">2026</span><div><b>Desarrollador, Asociación La Reina</b><span>Desarrollo, despliegue y mantenimiento de la plataforma de socios.</span></div></li>
+<li><span class="yr">2026</span><div><b>Seguridad y riesgos eléctricos, ACHS</b><span>Capacitación certificada.</span></div></li>
+</ul>
 </section>
 
-<footer><span>© 2026 Agustín Poblete</span><span>Santiago, Chile</span></footer>
+<section id="contacto" class="contact" aria-labelledby="t-contacto">
+<h2 id="t-contacto">Contacto</h2>
+<p>Busco práctica profesional y proyectos donde aprender. Si tienes uno, escríbeme.</p>
+<a class="mail" href="mailto:agustin.poblete.c09@gmail.com">agustin.poblete.c09@gmail.com</a>
+</section>
+</main>
+
+<footer>
+<span>Agustín Poblete, Santiago de Chile</span>
+<span><a href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></span>
+</footer>
+
 </div>
 </body>
 </html>
