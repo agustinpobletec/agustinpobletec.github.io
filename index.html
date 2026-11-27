@@ -3,85 +3,188 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agustín Poblete — Desarrollador</title>
-<meta name="description" content="Portafolio de Agustín Poblete: desarrollo web full-stack, automatización con IA y productos digitales desde Chile.">
+<title>Agustín Poblete — Software, IA y Robótica</title>
+<meta name="description" content="Portafolio de Agustín Poblete: desarrollador de software y estudiante de Electrónica en Santiago, Chile. Desarrollo web full-stack, inteligencia artificial, automatización y robótica.">
 <style>
 :root{--bg:#0b0d10;--card:#13161b;--line:#22262d;--text:#e8eaed;--muted:#9aa1ab;--accent:#7ee2b8}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;flex-wrap:wrap;gap:12px}
 nav b{font-family:ui-monospace,Menlo,monospace;font-weight:600}
-nav div a{margin-left:20px;color:var(--muted)}
-header{padding:72px 0 56px}
+nav div a{margin-left:18px;color:var(--muted);font-size:15px}
+header{padding:64px 0 48px}
 .tag{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-size:14px}
-h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:12px 0 20px;letter-spacing:-.02em}
-header p{color:var(--muted);font-size:19px;max-width:620px}
-.btns{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.1;margin:12px 0 8px;letter-spacing:-.02em}
+.role{font-size:clamp(18px,2.6vw,22px);color:var(--text);margin-bottom:18px}
+header p{color:var(--muted);font-size:18px;max-width:640px}
+.btns{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:11px 20px;border-radius:8px;border:1px solid var(--line);color:var(--text)}
 .btn.p{background:var(--accent);color:#0b0d10;border:0;font-weight:600}
 .btn:hover{text-decoration:none;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-top:44px}
+.stats div{border:1px solid var(--line);border-radius:12px;padding:16px}
+.stats b{display:block;font-size:26px;color:var(--accent);font-family:ui-monospace,Menlo,monospace}
+.stats span{color:var(--muted);font-size:14px}
 section{padding:56px 0;border-top:1px solid var(--line)}
 h2{font-size:14px;font-family:ui-monospace,Menlo,monospace;color:var(--muted);font-weight:500;margin-bottom:28px;text-transform:uppercase;letter-spacing:.08em}
+.about p{color:var(--muted);max-width:700px;margin-bottom:14px;font-size:17px}
 .grid{display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
-.card h3{font-size:20px;margin-bottom:8px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.card h3{font-size:20px}
+.st{font-size:12px;font-family:ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.ok{color:var(--accent);border-color:#2b5a47}
 .card p{color:var(--muted)}
+.card ul{color:var(--muted);margin:10px 0 0 18px}
+.card li{margin:3px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips span{font-size:13px;font-family:ui-monospace,Menlo,monospace;padding:3px 10px;border-radius:999px;background:#1b1f26;color:#c9ced6}
 .card .lk{display:inline-block;margin-top:14px;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.mini h3{font-size:16px;margin-bottom:6px}.mini p{color:var(--muted);font-size:15px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .skills div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
 .skills h3{font-size:16px;margin-bottom:6px}.skills p{color:var(--muted);font-size:15px}
+.tl div{border-left:2px solid var(--line);padding:0 0 22px 20px;position:relative}
+.tl div:before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.tl h3{font-size:17px}.tl small{color:var(--accent);font-family:ui-monospace,Menlo,monospace}.tl p{color:var(--muted)}
 footer{padding:40px 0 56px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><b>agusitto.dev</b><div><a href="#proyectos">Proyectos</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></div></nav>
+<nav><b>agusitto.dev</b><div><a href="#sobre-mi">Sobre mí</a><a href="#proyectos">Proyectos</a><a href="#electronica">Electrónica</a><a href="#stack">Stack</a><a href="#contacto">Contacto</a></div></nav>
+
 <header>
 <span class="tag">Hola, soy</span>
 <h1>Agustín Poblete</h1>
-<p>Desarrollador full-stack en Chile. Construyo sistemas web completos, desde el backend hasta la interfaz, y automatizo trabajo con agentes de IA.</p>
-<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
-</header>
-<section id="proyectos">
-<h2>Proyectos</h2>
-<div class="grid">
-<div class="card">
-<h3>Portal Asociación La Reina</h3>
-<p>Plataforma de gestión para una asociación vecinal: portal del socio, avisos, transparencia y paneles por rol para secretaría, tesorería, presidencia y administración. Incluye autenticación JWT con renovación automática, 2FA (TOTP) para administradores y registro de auditoría.</p>
-<div class="chips"><span>React</span><span>TypeScript</span><span>Vite</span><span>Django</span><span>Python</span><span>Vercel</span></div>
+<div class="role">Desarrollador de Software · IA, Automatización y Robótica</div>
+<p>Desarrollador y estudiante de Electrónica en Santiago, Chile. Construyo soluciones que combinan desarrollo web, inteligencia artificial, automatización e integración de hardware, con experiencia en un sistema real en producción.</p>
+<div class="btns"><a class="btn p" href="#proyectos">Ver proyectos</a><a class="btn" href="mailto:agustin.poblete.c09@gmail.com">Contactar</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
+<div class="stats">
+<div><b>500+</b><span>socios gestionados en producción</span></div>
+<div><b>83,5%</b><span>éxito medio en simulación robótica</span></div>
+<div><b>52/52</b><span>pruebas aprobadas en Hebra Norte</span></div>
+<div><b>11</b><span>agentes de IA coordinados en un proyecto</span></div>
 </div>
+</header>
+
+<section id="sobre-mi" class="about">
+<h2>Sobre mí</h2>
+<p>Soy desarrollador de software y estudiante técnico-profesional de Electrónica. Me interesa construir tecnología que resuelva problemas reales, sobre todo donde el software se encuentra con el mundo físico.</p>
+<p>He desarrollado y mantenido una plataforma web en producción para un cliente real, proyectos de robótica con visión artificial y herramientas de automatización. También construyo proyectos propios de comercio electrónico, infraestructura, videojuegos e inteligencia artificial, y uso agentes de IA para acelerar el desarrollo, las pruebas y la revisión de código.</p>
+<p>Mi objetivo es seguir especializándome en ingeniería de software y sistemas inteligentes.</p>
+</section>
+
+<section id="proyectos">
+<h2>Proyectos destacados</h2>
+<div class="grid">
+
 <div class="card">
-<h3>Hebra Norte</h3>
-<p>Tienda online en prelanzamiento para Chile: portada y catálogo servidos desde un Cloudflare Worker, carrito de prueba, panel operativo y pruebas automatizadas, preparada para integrar pagos con Flow.</p>
-<div class="chips"><span>JavaScript</span><span>Cloudflare Workers</span><span>Node.js</span></div>
+<div class="top"><h3>Plataforma de gestión — Asociación La Reina</h3><span class="st ok">En producción</span></div>
+<p>Sistema para gestionar socios y períodos de una asociación, con procesos ETL que migran y mantienen los datos consistentes. Trabajo remunerado para un cliente real: desarrollo, despliegue y mantenimiento de backend, frontend e infraestructura.</p>
+<ul>
+<li>API REST con Django y portal web en React con paneles por rol (socio, secretaría, tesorería, presidencia, administración).</li>
+<li>Autenticación JWT con renovación automática y segundo factor TOTP para administradores.</li>
+<li>Base de datos PostgreSQL en producción con más de 500 socios y 11 períodos.</li>
+<li>Infraestructura propia con Docker, Dokploy y Traefik; frontend en Vercel.</li>
+</ul>
+<div class="chips"><span>Python</span><span>Django</span><span>DRF</span><span>PostgreSQL</span><span>React</span><span>TypeScript</span><span>Docker</span><span>Traefik</span><span>Vercel</span></div>
+</div>
+
+<div class="card">
+<div class="top"><h3>PX100 — Clasificador robótico con visión artificial</h3><span class="st">Prototipo</span></div>
+<p>Sistema que detecta objetos con una cámara de profundidad y los clasifica con un brazo robótico. Me encargué de la visión artificial y del control del brazo; un compañero desarrolló la cinta transportadora.</p>
+<ul>
+<li>Detección y localización de objetos con imagen y profundidad (Intel RealSense D415).</li>
+<li>Conversión de coordenadas cámara → brazo y calibración cámara-robot.</li>
+<li>Corrección de la orientación de la pinza y reorientación automática ante fallos.</li>
+<li>En simulación, el éxito subió de ~23–37% a una media de 83,5%.</li>
+</ul>
+<div class="chips"><span>Python</span><span>OpenCV</span><span>RealSense</span><span>Interbotix PX100</span><span>Linux</span></div>
+</div>
+
+<div class="card">
+<div class="top"><h3>Hebra Norte — E-commerce automatizado</h3><span class="st">Prelanzamiento</span></div>
+<p>Tienda online para el mercado chileno pensada para operar con costo inicial cero. Diseñé los requisitos, la arquitectura y la estrategia, y coordiné el desarrollo asistido por IA.</p>
+<ul>
+<li>Catálogo, carrito, cotización de despacho por comuna, checkout y panel de administración.</li>
+<li>Servida desde Cloudflare Workers; preparada para pagos con Flow.</li>
+<li>52/52 pruebas automáticas y 16/16 pasos del recorrido de compra aprobados.</li>
+</ul>
+<div class="chips"><span>JavaScript</span><span>Node.js</span><span>Cloudflare Workers</span><span>Wrangler</span></div>
 <a class="lk" href="https://hebra-norte.agustin-poblete-c09.workers.dev/" target="_blank" rel="noopener">Ver sitio →</a>
 </div>
+
 <div class="card">
-<h3>Agent Runner</h3>
-<p>Orquestador autónomo de tareas con IA: ejecuta Claude Code en modo headless con modelos vía OpenRouter, con persistencia en SQLite, máquina de estados validada, límites de presupuesto y tiempo, recuperación ante fallos y CLI para pausar, reanudar y auditar cada job.</p>
-<div class="chips"><span>Python</span><span>SQLite</span><span>Claude Code</span><span>OpenRouter</span><span>MCP</span></div>
+<div class="top"><h3>Scrapline Tycoon — Videojuego en Roblox</h3><span class="st">En desarrollo</span></div>
+<p>Juego de simulación industrial ambientado en una planta de reciclaje: los jugadores construyen instalaciones, procesan chatarra en cintas transportadoras y desbloquean nuevas líneas de producción.</p>
+<ul>
+<li>Arquitectura cliente-servidor con servidor autoritativo y sistemas de economía y persistencia.</li>
+<li>Pipeline de modelos 3D con Blender y flujo de desarrollo con Rojo.</li>
+<li>Desarrollo coordinado con 11 agentes de IA especializados.</li>
+</ul>
+<div class="chips"><span>Luau</span><span>Roblox Studio</span><span>Rojo</span><span>Blender</span></div>
 </div>
+
+<div class="card">
+<div class="top"><h3>Agentes de IA para desarrollo</h3><span class="st">En uso</span></div>
+<p>Flujo de trabajo e infraestructura para programar con múltiples agentes especializados que se reparten implementación, pruebas, revisión y documentación.</p>
+<ul>
+<li>Agent Runner: orquestador en Python que ejecuta Claude Code en modo headless, con SQLite, máquina de estados, límites de costo y tiempo, y recuperación ante fallos.</li>
+<li>Entorno autoalojado con Hermes Agent y FreeLLMAPI en Docker, probando proveedores como OpenRouter y DeepSeek.</li>
+<li>Usado en Hebra Norte, Scrapline Tycoon y PX100.</li>
+</ul>
+<div class="chips"><span>Python</span><span>Claude Code</span><span>Codex</span><span>MCP</span><span>OpenRouter</span><span>Docker</span></div>
+</div>
+
 </div>
 </section>
+
+<section id="electronica">
+<h2>Electrónica, automatización e infraestructura</h2>
+<div class="two">
+<div class="mini"><h3>Conteo industrial de piezas</h3><p>PLC Siemens S7-1200 con sensor inductivo y pantalla HMI, programado en Ladder con TIA Portal.</p></div>
+<div class="mini"><h3>Home Lab con Raspberry Pi</h3><p>Servidor Debian 13 con Pi-hole para filtrado DNS de toda la red doméstica (más de 76.000 dominios bloqueados).</p></div>
+<div class="mini"><h3>Robot controlado por web</h3><p>Robot móvil con ESP32 manejado desde una interfaz web, con WebSocket y control de motores por PWM.</p></div>
+<div class="mini"><h3>Robot 2WD con Arduino</h3><p>Robot móvil con driver L298N y control por Bluetooth.</p></div>
+<div class="mini"><h3>Control de acceso RFID</h3><p>Cerradura electrónica con Arduino Mega, lector RFID, teclado matricial y pantalla LCD.</p></div>
+<div class="mini"><h3>Contador digital TTL</h3><p>Contador sin microcontrolador con circuitos 74LS90, 74LS47 y display de siete segmentos.</p></div>
+</div>
+</section>
+
 <section id="stack">
 <h2>Stack</h2>
 <div class="skills">
-<div><h3>Frontend</h3><p>React, TypeScript, Vite, HTML y CSS</p></div>
-<div><h3>Backend</h3><p>Python, Django, Node.js, APIs REST, JWT</p></div>
-<div><h3>Infraestructura</h3><p>Vercel, Cloudflare Workers, Git y GitHub</p></div>
-<div><h3>IA y automatización</h3><p>Agentes con Claude Code, OpenRouter, MCP</p></div>
+<div><h3>Lenguajes</h3><p>Python, JavaScript, TypeScript, SQL, C/C++, Luau, Bash</p></div>
+<div><h3>Backend</h3><p>Django, Django REST Framework, Node.js, APIs REST, JWT, ETL</p></div>
+<div><h3>Frontend</h3><p>React, Vite, Next.js, Tailwind CSS</p></div>
+<div><h3>Datos e infraestructura</h3><p>PostgreSQL, Docker, Linux, Cloudflare Workers, Vercel, Traefik</p></div>
+<div><h3>IA</h3><p>Claude Code, Codex, MCP, OpenRouter, orquestación multiagente</p></div>
+<div><h3>Hardware</h3><p>OpenCV, RealSense, ESP32, Arduino, Raspberry Pi, PLC Siemens</p></div>
 </div>
 </section>
+
+<section id="formacion">
+<h2>Experiencia y formación</h2>
+<div class="tl">
+<div><small>2026</small><h3>Desarrollador — Asociación La Reina</h3><p>Desarrollo, despliegue y mantenimiento de la plataforma de gestión de socios y sus procesos de datos.</p></div>
+<div><small>Egreso 2027</small><h3>Técnico-profesional en Electrónica (formación dual)</h3><p>Circuitos analógicos y digitales, microcontroladores, automatización industrial y PLC.</p></div>
+<div><small>2026</small><h3>Certificación ACHS — Seguridad y riesgos eléctricos</h3><p>Capacitación en prevención de riesgos eléctricos.</p></div>
+</div>
+</section>
+
 <section id="contacto">
 <h2>Contacto</h2>
-<p style="color:var(--muted);max-width:560px">¿Tienes un proyecto o una oportunidad? Escríbeme por GitHub.</p>
-<div class="btns"><a class="btn p" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">github.com/agustinpobletec</a></div>
+<p style="color:var(--muted);max-width:560px">¿Tienes un proyecto, una práctica o una oportunidad? Escríbeme.</p>
+<div class="btns"><a class="btn p" href="mailto:agustin.poblete.c09@gmail.com">agustin.poblete.c09@gmail.com</a><a class="btn" href="https://github.com/agustinpobletec" target="_blank" rel="noopener">GitHub</a></div>
 </section>
-<footer><span>© 2026 Agustín Poblete</span><span>Hecho en Chile</span></footer>
+
+<footer><span>© 2026 Agustín Poblete</span><span>Santiago, Chile</span></footer>
 </div>
 </body>
 </html>
