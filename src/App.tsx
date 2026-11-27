@@ -43,9 +43,10 @@ const projects: Project[] = [
     points: [
       "Calibración cámara-robot y corrección de la fórmula de orientación de la pinza.",
       "Reorientación automática cuando un agarre falla.",
+      "Diseñé y armé el soporte de MDF que fija la cámara sobre el brazo, con varillas roscadas 1/4-20.",
       "En simulación, el éxito subió de entre 23 y 37 % a un promedio de 83,5 %.",
     ],
-    stack: "Python, OpenCV, Intel RealSense D415 y Linux.",
+    stack: "Python, OpenCV, Intel RealSense D415, Raspberry Pi 4 y Linux.",
   },
   {
     year: "2026",
@@ -96,24 +97,27 @@ const projects: Project[] = [
 ];
 
 const bench = [
-  { t: "Conteo industrial de piezas", d: "Un PLC Siemens S7-1200 cuenta piezas metálicas con un sensor inductivo y lo muestra en una pantalla HMI. Programado en Ladder." },
+  { t: "Conteo industrial de piezas", d: "Un PLC Siemens S7-1200 (CPU 1214C) cuenta piezas metálicas con un sensor inductivo y lo muestra en una pantalla HMI. Programado en Ladder con TIA Portal V14." },
   { t: "Servidor en una Raspberry Pi", d: "Debian y Pi-hole filtrando el DNS de toda la casa, con más de 76 000 dominios bloqueados." },
-  { t: "Robot manejado desde el navegador", d: "Un ESP32 sirve la página de control y mueve los motores por WebSocket y PWM." },
+  { t: "Robot manejado desde el navegador", d: "Firmware en C++ para ESP32: crea su propia red Wi-Fi, sirve la página de control y regula la velocidad de los motores por WebSocket y PWM en tiempo real." },
   { t: "Control de acceso con RFID", d: "Cerradura con Arduino Mega, lector de tarjetas, teclado y pantalla LCD." },
-  { t: "Contador sin microcontrolador", d: "Puros integrados TTL, decodificador BCD y display de siete segmentos." },
+  { t: "Contador sin microcontrolador", d: "Contador de décadas en placa perforada con integrados TTL (74LS90, 74LS47) y antirrebote del pulsador hecho con compuertas NAND (74LS00)." },
   { t: "Robot de dos ruedas", d: "Arduino Uno con driver L298N, controlado por Bluetooth." },
+  { t: "Lógica PLC con LOGO! y S7-1200", d: "Ejercicios de automatización industrial: secuencias, entradas y salidas, y un sistema de tres puertas controlado por PLC." },
+  { t: "Generador de ondas", d: "Circuito con alimentación simétrica de ±12 V y 5 V desde adaptador y baterías, con referencia de tierra común." },
+  { t: "Soporte para cámara de profundidad", d: "Estructura en MDF de 15 mm con varillas roscadas para montar la Intel RealSense D415 del proyecto PX100." },
 ];
 
 const toolsSoftware = ["Python", "Django", "Django REST Framework", "Node.js", "PostgreSQL", "React", "TypeScript", "Vite", "Next.js", "Tailwind", "Docker", "Linux", "Traefik", "Cloudflare Workers", "Vercel"];
-const toolsHardware = ["Claude Code", "Codex", "MCP", "OpenRouter", "OpenCV", "Intel RealSense", "ESP32", "Arduino", "Raspberry Pi", "PLC Siemens", "TIA Portal", "Ladder", "Luau", "Blender"];
+const toolsHardware = ["Claude Code", "Codex", "MCP", "OpenRouter", "OpenCV", "Intel RealSense", "ESP32", "Arduino", "Raspberry Pi", "PLC Siemens", "Siemens LOGO!", "TIA Portal", "Ladder", "C++", "Luau", "Blender"];
 
 const journey = [
   {
     title: "2027",
     content: (
       <div className="max-w-xl">
-        <p className="mb-2 text-lg font-semibold text-neutral-900">Egreso de Electrónica y práctica profesional</p>
-        <p className="text-neutral-600">Termino la enseñanza media técnico-profesional en formación dual y hago la práctica. Después quiero estudiar Ingeniería Informática.</p>
+        <p className="mb-2 text-lg font-semibold text-neutral-900">Egreso de Electrónica y Automatización Industrial</p>
+        <p className="text-neutral-600">Termino la enseñanza media técnico-profesional en formación dual. Después quiero estudiar Ingeniería Informática.</p>
       </div>
     ),
   },
@@ -141,6 +145,15 @@ const journey = [
       <div className="max-w-xl">
         <p className="mb-2 text-lg font-semibold text-neutral-900">Desarrollador, Asociación La Reina</p>
         <p className="text-neutral-600">Mi primer trabajo pagado: desarrollo, despliego y mantengo la plataforma de socios que hoy sigue en producción.</p>
+      </div>
+    ),
+  },
+  {
+    title: "Nov 2025",
+    content: (
+      <div className="max-w-xl">
+        <p className="mb-2 text-lg font-semibold text-neutral-900">Robot con ESP32 controlado desde el navegador</p>
+        <p className="text-neutral-600">Escribo el firmware en C++ con WebSocket y PWM. Antes había armado un robot de dos ruedas con Arduino y Bluetooth.</p>
       </div>
     ),
   },
@@ -255,7 +268,7 @@ export default function App() {
         </section>
 
         <section className="mx-auto max-w-4xl scroll-mt-24 px-6 pb-24 pt-20" aria-labelledby="t-contacto" id="contacto">
-          <SectionTitle id="t-contacto" title="Contacto" lede="Busco práctica profesional y proyectos donde aprender. Si tienes uno, escríbeme." />
+          <SectionTitle id="t-contacto" title="Contacto" lede="¿Quieres conversar sobre un proyecto o ver alguno funcionando? Escríbeme." />
           <a
             className="break-words text-2xl font-semibold tracking-tight text-orange-600 underline decoration-2 underline-offset-8 hover:text-orange-700 sm:text-4xl"
             href="mailto:agustin.poblete.c09@gmail.com"
