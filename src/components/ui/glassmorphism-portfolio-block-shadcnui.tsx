@@ -28,9 +28,9 @@ const highlights: Highlight[] = [
       "Hebra Norte · tienda online para Chile sobre Cloudflare Workers, con 52 de 52 pruebas automáticas aprobadas.",
   },
   {
-    title: "Disponibilidad",
+    title: "Formación",
     description:
-      "Busco práctica profesional para 2027 · Santiago de Chile o remoto.",
+      "Técnico-profesional dual en Electrónica y Automatización Industrial · PLC, microcontroladores y electrónica de potencia.",
   },
 ];
 
@@ -110,7 +110,7 @@ export function GlassmorphismPortfolioBlock() {
                   transition={{ duration: 0.5, delay: 0.1 }}
                   className="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
                 >
-                  Agustín Poblete, desarrollador de software y estudiante de Electrónica
+                  Agustín Poblete, desarrollador de software y estudiante de Electrónica y Automatización Industrial
                 </motion.h2>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
